@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>С Днём Рождения, Мама!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            font-size: 18px;
+            background: #000;
+        }
+
+        .stage {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            transition: background-color 0.5s ease;
+        }
+
+        .stage.hidden {
+            display: none !important;
+        }
+
+        /* --- ЭТАП 1: открытка --- */
+        #stage1 {
+            background: url('https://psv4.userapi.com/s/v1/d/xbT8lVEGgsvLPSkrgSMb2kt112lrnlWxUd265GgSg3uIX90hkvH59eovyq_tH1mGmFPzG12fXPkGjAwlf2PXY4XIWOI-1ZTUFKrQggvwHlhmjTsNkRZJNA/https_vk_com_4k_ultrahd_wallpapers_295_-1.jpg') center/cover no-repeat !important;
+            position: relative;
+        }
+        
+        #stage1::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            z-index: 1;
+        }
+
+        .card-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            margin: 20px;
+        }
+
+        .greeting-card {
+            background: white;
+            border-radius: 60px 30px 60px 60px;
+            padding: 70px 50px 60px 50px;
+            box-shadow: 0 40px 70px rgba(0,0,0,0.5);
+            border: 4px solid rgba(255,255,255,0.9);
+            transform: rotate(2deg);
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            transition: box-shadow 0.3s;
+        }
+        
+        .greeting-card:active {
+            cursor: grabbing;
+            box-shadow: 0 50px 80px rgba(0,0,0,0.6);
+        }
+
+        .greeting-card h1 {
+            font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+            font-size: clamp(3rem, 15vw, 6rem);
+            line-height: 1.2;
+            color: #3a2c1f;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-shadow: 6px 6px 0 #f5e6d3;
+            word-break: break-word;
+        }
+
+        .greeting-card h2 {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            font-size: clamp(2.5rem, 12vw, 5rem);
+            color: #b34b6a;
+            letter-spacing: 4px;
+            border-bottom: 5px dashed #dbb6c2;
+            border-top: 5px dashed #dbb6c2;
+            padding: 20px 0;
+            margin: 25px 0;
+            line-height: 1.3;
+        }
+
+        .heart-stamp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .heart-stamp img {
+            width: clamp(80px, 20vw, 120px);
+            height: auto;
+            transform: rotate(-5deg);
+            background: white;
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .heart-stamp span {
+            font-family: 'Kalam', cursive;
+            font-size: clamp(2.5rem, 12vw, 5rem);
+            color: #c13b3b;
+            text-shadow: 4px 4px 0 #ffe0e0;
+            line-height: 1.2;
+        }
+
+        .hint {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            color: #5a3040;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 500;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 2px dashed #b34b6a;
+            white-space: nowrap;
+            z-index: 20;
+            backdrop-filter: blur(5px);
+            animation: hintBounce 2s infinite;
+            pointer-events: none;
+        }
+        
+        .hint i {
+            margin-right: 10px;
+            color: #b34b6a;
+        }
+        
+        @keyframes hintBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+        
+        @media (max-width: 768px) {
+            .hint {
+                font-size: 1.6rem;
+                padding: 8px 20px;
+                bottom: -40px;
+            }
+        }
+
+        .draggable-area {
+            position: relative;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* --- ЭТАП 2: таймлайн --- */
+        #stage2 {
+            background-color: white;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            justify-content: flex-start;
+            padding-top: 40px;
+        }
+        
+        .floating-emoji {
+            position: absolute;
+            font-size: 1.8rem;
+            line-height: 1;
+            user-select: none;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.5;
+            will-change: transform;
+            animation: floatUp linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(15deg);
+                opacity: 0.1;
+            }
+        }
+
+        .timeline-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin-top: 50px;
+            z-index: 10;
+            padding-bottom: 80px;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 30px;
+            top: 0;
+            width: 8px;
+            background: linear-gradient(180deg, #cc8fad, #a5556e, #6a3e4a);
+            border-radius: 20px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 6px rgba(255,225,235,0.8);
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 60px;
+            position: relative;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-dot {
+            width: 35px;
+            height: 35px;
+            background: #ffd0b5;
+            border: 6px solid #c46b7a;
+            border-radius: 50%;
+            position: absolute;
+            left: 30px;
+            transform: translateX(-50%);
+            z-index: 12;
+            box-shadow: 0 0 0 4px white;
+        }
+        .timeline-content {
+            margin-left: 70px;
+            background: white;
+            border-radius: 30px 30px 30px 10px;
+            padding: 0 !important;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            width: calc(100% - 90px);
+            border: 2px solid #f0ced5;
+            overflow: hidden;
+        }
+        .timeline-content .date {
+            background: #fbe4e8;
+            padding: 8px 25px;
+            border-radius: 40px;
+            display: inline-block;
+            font-weight: 600;
+        }
+        .next-btn {
+            background: #c7748b;
+            border: none;
+            color: white;
+            font-size: 2.5rem;
+            padding: 25px 60px;
+            border-radius: 100px;
+            margin: 40px 0;
+            box-shadow: 0 12px 0 #7e4b5a;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 20;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+        .next-btn:active {
+            transform: translateY(12px);
+            box-shadow: 0 0 0 #7e4b5a;
+        }
+        
+        /* --- ЭТАП 3: Карточки с пожеланиями 2 ряда по 3 карточки --- */
+        #stage3 {
+            background: linear-gradient(145deg, #faf0f2, #fee9e7);
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 30px 0;
+        }
+
+        .wish-card {
+            background: white;
+            border-radius: 50px 20px 50px 20px;
+            padding: 30px 20px 20px 20px;
+            box-shadow: 0 30px 40px -20px rgba(90, 48, 64, 0.3),
+                        0 0 0 2px rgba(255, 215, 215, 0.7),
+                        inset 0 -5px 0 #f9d7d0;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid #ffe4e1;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-8px) rotate(0.3deg);
+            box-shadow: 0 40px 50px -15px #9f6b7a;
+        }
+
+        .wish-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 35px 12px 35px 12px;
+            background: linear-gradient(145deg, #c15873, #a5455e);
+            color: white;
+            font-size: 3.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: 6px 6px 0 #fbb1c2;
+            border: 2px solid white;
+            transform: rotate(-2deg);
+        }
+
+        .wish-card:nth-child(even) .wish-avatar {
+            background: linear-gradient(145deg, #bd7f5a, #b56a4a);
+            box-shadow: -6px 6px 0 #ffcfb0;
+        }
+
+        .wish-name {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #421c2c;
+            margin-bottom: 12px;
+            border-bottom: 4px dotted #ffb6c1;
+            display: inline-block;
+            padding-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .wish-text {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            color: #2e1a22;
+            margin-bottom: 20px;
+            flex: 1;
+            font-style: italic;
+            background: #fffbfb;
+            padding: 15px;
+            border-radius: 30px 8px 30px 8px;
+            box-shadow: inset 0 2px 6px rgba(240, 180, 190, 0.2);
+        }
+
+        .wish-footer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.5rem;
+            color: #b3586b;
+            font-weight: 500;
+        }
+
+        .wish-footer i {
+            color: #f1a7b5;
+            font-size: 1.9rem;
+        }
+
+        .wish-footer span {
+            background: #ffe7eb;
+            padding: 4px 14px;
+            border-radius: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .wishes-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 550px) {
+            .wishes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- ЭТАП 4: Книга со стихом (две страницы) --- */
+        #stage4 {
+            background: #f5ebe0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .book-container {
+            max-width: 1500px;
+            width: 100%;
+            background: #fcf8f0;
+            border-radius: 30px 10px 30px 10px;
+            box-shadow: 0 40px 60px rgba(0,0,0,0.3), 0 0 0 1px #c0a68b, 0 0 0 5px #eadbc8;
+            padding: 30px;
+            margin: 20px 0;
+            background: #fff9f0;
+            background-image: linear-gradient(145deg, #fcf3e6 0%, #fffaf0 100%);
+            border: 1px solid #dacbb8;
+        }
+
+        .book-pages {
+            display: flex;
+            flex-wrap: wrap;
+            background: #fff9f0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(140, 100, 70, 0.1);
+        }
+
+        .book-page {
+            flex: 1 1 300px;
+            padding: 40px 30px;
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fffdf8;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,245,235,0.5) 0%, transparent 30%);
+        }
+
+        .book-page:first-child {
+            border-right: 2px dashed #bda78b;
+            position: relative;
+            background: #fffbf4;
+        }
+
+        .book-page:first-child::after {
+            content: "★";
+            position: absolute;
+            right: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: #b3926e;
+            background: #fff9f0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .page-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: #5e3a2c;
+            text-align: center;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            font-weight: 400;
+            text-shadow: 2px 2px 0 rgba(220, 180, 140, 0.3);
+            word-break: break-word;
+        }
+
+        .page-subtitle {
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: #8b6f50;
+            text-align: center;
+            border-top: 2px solid #d4b595;
+            border-bottom: 2px solid #d4b595;
+            padding: 20px 0;
+            margin-top: 20px;
+        }
+
+        .poem-content {
+            font-family: 'Merriweather', serif;
+            font-size: 1.7rem;
+            line-height: 2.1rem;
+            color: #2c1e14;
+            white-space: pre-line;
+            font-weight: 400;
+            font-style: normal;
+            letter-spacing: 0.01em;
+            text-align: left;
+            padding: 10px 0;
+        }
+
+        .poem-author {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            text-align: right;
+            margin-top: 30px;
+            color: #6b4e3a;
+            border-top: 1px dashed #bba184;
+            padding-top: 20px;
+        }
+
+        /* Этап 5 */
+        #stage5 {
+            background: linear-gradient(145deg, #fbeff1, #ffe7d5);
+        }
+        .final-slide {
+            text-align: center;
+            font-size: clamp(4rem, 12vw, 7rem);
+            font-weight: 800;
+            line-height: 1.3;
+            color: #5a3040;
+            text-shadow: 6px 6px 0 #ffc2c9;
+        }
+        .final-slide small {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            display: block;
+            margin-top: 40px;
+        }
+        .restart-btn {
+            margin-top: 60px;
+            background: none;
+            border: 5px solid #5a3040;
+            padding: 25px 60px;
+            font-size: 2.5rem;
+            border-radius: 100px;
+            color: #5a3040;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .restart-btn:active {
+            background: #5a3040;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭТАП 1: открытка -->
+    <div id="stage1" class="stage">
+        <div class="draggable-area">
+            <div class="card-wrapper">
+                <div class="greeting-card" id="draggableCard">
+                    <h1>Ма! Мааа! Ну Мама!</h1>
+                    <h2>С ДНЕМ РОЖДЕНИЯ!</h2>
+                    <div class="heart-stamp">
+                        <img src="https://cdn-icons-png.flaticon.com/512/833/833472.png" alt="heart">
+                        <span>Мы тебя любим!</span>
+                    </div>
+                </div>
+                <div class="hint">
+                    <i class="fas fa-arrow-right"></i> потяни открытку вправо <i class="fas fa-arrow-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ЭТАП 2: Таймлайн -->
+    <div id="stage2" class="stage hidden"></div>
+
+    <!-- ЭТАП 3: Карточки с пожеланиями -->
+    <div id="stage3" class="stage hidden">
+        <div class="wishes-grid" id="wishesGrid"></div>
+        <button class="next-btn" id="toStage4Btn">Далее ➔</button>
+    </div>
+
+    <!-- ЭТАП 4: Книга со стихом -->
+    <div id="stage4" class="stage hidden">
+        <div class="book-container">
+            <div class="book-pages">
+                <div class="book-page">
+                    <div class="page-title">Стих Маме</div>
+                    <div class="page-subtitle">посвящение</div>
+                    <div style="margin-top: 50px; text-align: center; font-size: 2.5rem; color: #b28b66;">❤️</div>
+                    <div style="margin-top: 30px; font-family: 'Merriweather', serif; font-style: italic; text-align: center; color: #7a5a3e;">Для самой родной</div>
+                </div>
+                <div class="book-page">
+                    <div class="poem-content">
+                        Твоя жизнь не похожа на сахар:<br>
+            Столько трудностей ты обошла<br>
+            И с упорством, без зла и без страха<br>
+            Для семьи счастье уберегла.<br>
+            По ночам, не всегда засыпая,<br>
+            Волновалась, молилась за нас,<br>
+            О себе иногда забывая,<br>
+            Экономя на нужном подчас.<br>
+            Как смогла ты такой стать красивой<br>
+            И каков твоей силы запас?<br>
+            Мы хотим, чтоб была ты счастливой,<br>
+            Чтоб огонь твоих глаз не угас.<br>
+            Наша мамочка, пусть день рождения<br>
+            Принесёт тебе встреч ураган,<br>
+            И подскажет проблем всех решение,<br>
+            И подарков большой караван.<br>
+            Так иди же, вперёд, мама, к сказке,<br>
+            Где волшебный счастливый сюжет,<br>
+            Где забота, любовь и ласка,<br>
+            А потерь, неприятностей нет!<br>
+            Ну а мы упадем тебе в ноги<br>
+            С благодарностью прожитых лет,<br>
+            Будем гнать всю печаль и тревоги,<br>
+            Охранять тебя, мама, от бед.
+                    </div>
+                    <div class="poem-author">с любовью, семья</div>
+                </div>
+            </div>
+        </div>
+        <button class="next-btn" id="toStage5Btn">Далее ➔</button>
+    </div>
+
+    <!-- ЭТАП 5: Финал -->
+    <div id="stage5" class="stage hidden">
+        <div class="final-slide">
+            17.02<br>
+            С днем рождения, Мама!<br>
+            <small>Спасибо, что ты у нас есть!</small>
+        </div>
+        <button class="restart-btn" id="restartBtn">⟲ начать с начала</button>
+    </div>
+
+    <script>
+        (function() {
+            // Данные для таймлайна с вашими событиями
+            const memories = [
+                { date: '1973', title: '👶 Рождение нашей мамы 👶', description: 'Она совсем маленькая' },
+                { date: '1997', title: '👦 Рождение Дани 👦', description: 'Интересно, он сразу в татуировках родился?...' },
+                { date: '2003', title: '💍 Свадьба 💍', description: 'Ура - кольцо!' },
+                { date: '2005', title: '🎸 Рождение Паши 🎸', description: 'Взял первый аккорд — заревел' },
+                { date: '2008', title: '🏠 Переезд в новую квартиру 🏠', description: 'Спасибо Райнеру' },
+                { date: '2009', title: '🚗 Рождение Тимы 🚗', description: 'Через 16 лет купит ВАЗ, но это потом' },
+                { date: '2010', title: '⚽ Рождение Рости ⚽', description: 'Новый нападающий в составе семьи' },
+                { date: '2011', title: '📚 Рождение Ильи 📚', description: 'Самый свежий экземпляр' },
+                { date: '2015', title: '💒 Свадьба Дани 💒', description: 'Паспорт получен, штамп сразу в нагрузку' },
+                { date: '2019', title: '👼 Рождение Робы 👼', description: 'Ест, спит, какает — уже молодец' },
+                { date: '2020', title: '🚘 Покупка машины 🚘', description: 'Врум-врум' },
+                { date: '2022', title: '🏕️ Тур по России 🏕️', description: 'Отпуск — дело семейное' }
+            ];
+
+            // Пожелания от всех
+            const wishes = [
+                { name: 'Леша', text: 'Чтоб жизнь в радость была, любовь медом текла, чтоб жизнь песней была и здоровья полна. 😍', emoji: '💍' },
+                { name: 'Даня', text: 'Мама, поздравляю тебя с твоим Днем Рождения, желаю тебе много много здоровья, больше счастливых моментов и чаще улыбаться❤️', emoji: '🖌️' },
+                { name: 'Паша&Карина', text: 'С днем рождения, Мама. Желаем меньше стресса, больше отдыха и железобетонных нервов). 💝', emoji: '💕' },
+                { name: 'Тима', text: 'Желаю огромную кучу денег! 💵', emoji: '🚗' },
+                { name: 'Ростик', text: 'Желаю тебе крепкого здоровья, исполнения всех заветных мечтаний и гармонии в душе. Пусть каждый момент приносит только положительные эмоции, а рядом всегда будут близкие и любимые люди. Спасибо тебе за твою любовь, заботу и мудрость. Я очень тебя люблю! С днём рождения! 🥳', emoji: '⚽' },
+                { name: 'Илья', text: 'Мам, желаю тебе океан счастья, море кайфа и чтоб корзина на вб сама оплачивалась одним нажатием. А если серьезно — будь самой счастливой и любимой. ❤️', emoji: '🕶️' }
+            ];
+
+            const stage1 = document.getElementById('stage1');
+            const stage2 = document.getElementById('stage2');
+            const stage3 = document.getElementById('stage3');
+            const stage4 = document.getElementById('stage4');
+            const stage5 = document.getElementById('stage5');
+            const draggableCard = document.getElementById('draggableCard');
+            const toStage4Btn = document.getElementById('toStage4Btn');
+            const toStage5Btn = document.getElementById('toStage5Btn');
+            const restartBtn = document.getElementById('restartBtn');
+            const wishesGrid = document.getElementById('wishesGrid');
+
+            // Заполняем сетку пожеланий
+            if (wishesGrid) {
+                wishes.forEach(w => {
+                    const card = document.createElement('div');
+                    card.className = 'wish-card';
+                    card.innerHTML = `
+                        <div class="wish-avatar">${w.emoji}</div>
+                        <div class="wish-name">${w.name}</div>
+                        <div class="wish-text">${w.text}</div>
+                        <div class="wish-footer">
+                            <i class="fas fa-heart"></i>
+                            <span>маме с любовью</span>
+                            <i class="fas fa-heart" style="margin-left:auto;"></i>
+                        </div>
+                    `;
+                    wishesGrid.appendChild(card);
+                });
+            }
+
+            // --- Перетаскивание открытки ---
+            let startX, startY, offsetX = 0, offsetY = 0, dragging = false;
+
+            if (draggableCard) {
+                draggableCard.addEventListener('mousedown', dragStart);
+                draggableCard.addEventListener('touchstart', dragStart);
+            }
+
+            window.addEventListener('mouseup', dragEnd);
+            window.addEventListener('touchend', dragEnd);
+            window.addEventListener('mousemove', dragMove);
+            window.addEventListener('touchmove', dragMove);
+
+            function dragStart(e) {
+                e.preventDefault();
+                dragging = true;
+                const clientX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type === 'touchstart' ? e.touches[0].clientY : e.clientY;
+                startX = clientX - offsetX;
+                startY = clientY - offsetY;
+                if(draggableCard) draggableCard.style.cursor = 'grabbing';
+            }
+
+            function dragMove(e) {
+                if (!dragging) return;
+                e.preventDefault();
+                const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+                const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
+                offsetX = clientX - startX;
+                offsetY = clientY - startY;
+                if(draggableCard) {
+                    draggableCard.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(2deg)`;
+                }
+
+                if (offsetX > 150) {
+                    dragging = false;
+                    openCard();
+                }
+            }
+
+            function dragEnd() {
+                dragging = false;
+                if(draggableCard) draggableCard.style.cursor = 'grab';
+            }
+
+            // Переход к этапу 2
+            function openCard() {
+                stage1.classList.add('hidden');
+                stage2.classList.remove('hidden');
+
+                stage2.innerHTML = '<div class="timeline-container" id="timelineContainer"><div class="timeline-line" id="timelineLine" style="height:0;"></div></div><button class="next-btn" id="toStage3Btn">Далее ➔</button>';
+                
+                const emojiList = ['🌹','💫','💌','💘','❤️','😘','🫶','💝','💋','💓','💕','💖','🌸','🌺','🌷','🍀','✨','🌟','⭐','💐','☀️','🍃','🎀','🎈','🎉'];
+                for (let i = 0; i < 50; i++) {
+                    const em = document.createElement('div');
+                    em.className = 'floating-emoji';
+                    em.innerText = emojiList[Math.floor(Math.random() * emojiList.length)];
+                    em.style.left = Math.random() * 100 + '%';
+                    em.style.top = Math.random() * 100 + 'vh';
+                    const duration = 10 + Math.random() * 15;
+                    em.style.animationDuration = duration + 's';
+                    em.style.animationDelay = (Math.random() * 10) + 's';
+                    stage2.appendChild(em);
+                }
+
+                buildTimeline();
+                setTimeout(() => adjustTimelineHeight(), 200);
+                
+                document.getElementById('toStage3Btn')?.addEventListener('click', () => {
+                    stage2.classList.add('hidden');
+                    stage3.classList.remove('hidden');
+                });
+            }
+
+            function buildTimeline() {
+                const container = document.getElementById('timelineContainer');
+                if (!container) return;
+                container.innerHTML = '<div class="timeline-line" id="timelineLine" style="height:0;"></div>';
+                memories.forEach((mem) => {
+                    const item = document.createElement('div');
+                    item.className = 'timeline-item';
+                    item.innerHTML = `
+                        <div class="timeline-dot" style="left:30px;"></div>
+                        <div class="timeline-content">
+                            <div style="padding: 15px;">
+                                <div style="font-size: 2.2rem; font-weight: 800; color: #4f323b; margin-bottom: 8px;">${mem.title}</div>
+                                <div style="font-size: 1.6rem; color: #b3586b; font-style: italic; margin-bottom: 15px; line-height: 1.4;">${mem.description}</div>
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <span class="date" style="font-size: 1.6rem;">${mem.date}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(item);
+                });
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting) entry.target.classList.add('visible');
+                    });
+                }, {threshold:0.3});
+                document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+            }
+
+            function adjustTimelineHeight() {
+                const items = document.querySelectorAll('.timeline-item');
+                const line = document.getElementById('timelineLine');
+                if (!items.length || !line) return;
+                if (items[0]) {
+                    const topPos = items[0].offsetTop + 20;
+                    const bottomPos = items[items.length-1].offsetTop + items[items.length-1].offsetHeight - 20;
+                    line.style.height = (bottomPos - topPos) + 'px';
+                    line.style.top = topPos + 'px';
+                }
+            }
+
+            // Переходы по кнопкам Далее
+            if (toStage4Btn) {
+                toStage4Btn.addEventListener('click', function() {
+                    stage3.classList.add('hidden');
+                    stage4.classList.remove('hidden');
+                });
+            }
+            
+            if (toStage5Btn) {
+                toStage5Btn.addEventListener('click', function() {
+                    stage4.classList.add('hidden');
+                    stage5.classList.remove('hidden');
+                });
+            }
+            
+            if (restartBtn) {
+                restartBtn.addEventListener('click', function() {
+                    window.location.reload();
+                });
+            }
+
+            window.addEventListener('scroll', adjustTimelineHeight);
+        })();
+    </script>
+</body>
+</html>
